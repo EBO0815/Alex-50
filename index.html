@@ -279,7 +279,7 @@ function projektleiterin(pose){return painter(48,64,(r,ell)=>{
  r(SS,24,24,1,3);r(SS,23,27,3,1);r('#eea38c',16,26,3,2);r('#eea38c',29,26,3,2);
  r('#7a2a2a',18,28,1,1);r('#7a2a2a',29,28,1,1);r('#7a2a2a',19,29,10,1);r('#7a2a2a',19,30,1,1);r('#fff',20,30,8,1);r('#7a2a2a',28,30,1,1);r('#7a2a2a',21,31,6,1);
  r('#d4a017',13,31,2,2);r('#fde68a',13,31,1,1);r('#d4a017',33,31,2,2);r('#fde68a',33,31,1,1)})}
-// Kollege: kurz geschoren, hohe Stirn, Schnurr- und Kinnbart, Bartschatten, Sakko, verschränkte Arme
+// Sebastian D. (Kollege): kurz geschoren, hohe Stirn, Schnurr- und Kinnbart, Bartschatten, Sakko, verschränkte Arme
 function kollege(pose){return painter(48,64,(r,ell,g)=>{
  const SK='#f2c8a6',SS='#dcaa8a',ST='#ddb59c',HA='#2b211a',HB='#3a2d24',NV='#1f2440',ND='#141830',NL='#33396a',WH='#f3f4f6';
  // Beine, Schuhe
@@ -314,7 +314,7 @@ function kollege(pose){return painter(48,64,(r,ell,g)=>{
  r(HA,20,22,9,1);r(HA,19,23,1,1);r(HA,29,23,1,1);
  r('#a05a4a',22,24,5,1);r('#a05a4a',27,23,1,1);
  r(HA,22,25,5,2)})}
-// Chef: groß, schlank, dunkle Haare
+// Andreas W. (Chef): groß, schlank, dunkle Haare
 function chef(pose){return painter(48,64,(r,ell)=>{
  const HA='#2a211c',HL='#4a3a30',SK='#eebd99',SS='#d4a07c',SH='#bcd7f0',SD='#93b6d8',TR='#374151',TD='#1f2937';
  // Beine, Schuhe
@@ -339,7 +339,7 @@ function chef(pose){return painter(48,64,(r,ell)=>{
  r(SS,24,16,1,3);r(SS,23,19,3,1);r('#8a4a3a',21,21,7,1);r('#8a4a3a',20,20,1,1);r('#8a4a3a',28,20,1,1)})}
 const PAPER=painter(16,20,r=>{r(K,0,0,16,20);r('#fff',1,1,14,18);r('#ef4444',1,1,14,3);for(let y=7;y<17;y+=3)r('#9ca3af',3,y,10,1);r('#22c55e',3,7,2,1)});
 const BINDER=painter(16,20,r=>{r(K,0,0,16,20);r('#2563eb',1,1,14,18);r('#1e3a8a',1,1,3,18);r('#f8fafc',6,4,7,6);r('#9ca3af',7,6,5,1);r('#9ca3af',7,8,3,1);r(K,8,13,3,3)});
-// Süßwasser-Hummer (Wurfgeschoss des Kollegen, Aquarium, der eine im Meer)
+// Süßwasser-Hummer (Wurfgeschoss von Sebastian D., Aquarium, der eine im Meer)
 const HUMMER=painter(16,20,(r,ell)=>{const RD='#dc2626',DK='#991b1b',LT='#f87171';
  r(DK,6,0,1,5);r(DK,9,0,1,5);
  r(K,0,0,6,7);r(RD,1,1,4,5);r(K,2,0,1,3);r(LT,1,1,1,2);r(K,10,0,6,7);r(RD,11,1,4,5);r(K,13,0,1,3);r(LT,11,1,1,2);
@@ -349,14 +349,14 @@ const HUMMER=painter(16,20,(r,ell)=>{const RD='#dc2626',DK='#991b1b',LT='#f87171
  r(K,5,13,6,5);r(RD,6,13,4,4);r(DK,6,14,4,1);r(DK,6,16,4,1);
  r(K,3,17,10,3);r(RD,4,18,8,1);r(DK,7,18,2,2)});
 const BOSSES={
- projektleiterin:{name:'Endgegnerin Projektleiterin',spr:[0,1,2].map(p=>{const c=projektleiterin(p);return [flipC(c),c]}),proj:BINDER,
+ projektleiterin:{name:'Endgegnerin Gesine S.',spr:[0,1,2].map(p=>{const c=projektleiterin(p);return [flipC(c),c]}),proj:BINDER,
   intro:'Halt, Alex! Ohne meine Freigabe läuft im GF Annex gar nichts!',hits:['Aua! Na warte, Alex!','Das kommt ins Protokoll!','Okay, okay … du hast gewonnen!'],
   end:'Na gut, Alex – Freigabe erteilt! Und alles Gute zum 50.!',open:'Freigabe erteilt – das Tor ist offen!',friendly:t=>(t>>4)&1?2:0},
  ninjas:{name:'Endgegner Ninja-Trupp',noBody:1,open:'Alle Ninjas besiegt – das Gate ist offen!'},
- kollege:{name:'Endgegner Kollege',spr:[0,1,2].map(p=>{const c=kollege(p);return [flipC(c),c]}),proj:HUMMER,
+ kollege:{name:'Endgegner Sebastian D.',spr:[0,1,2].map(p=>{const c=kollege(p);return [flipC(c),c]}),proj:HUMMER,
   intro:'Hallo Alex! Lust auf Hummer? Fang!',hits:['Hey! Vorsicht, die sind für Süßwasser!','Der im Meer? Den hab ich nur … freigelassen!','Okay, okay … die restlichen Hummer kommen zurück ins Aquarium.'],
   end:'Alles Gute zum 50., Alex! Und kein Wort über den Hummer im Meer, ja?',open:'Das Tor ist offen – ab zum Feierabend!',friendly:t=>(t>>4)&1?2:0},
- chef:{name:'Endgegner Chef',spr:[0,1,2].map(p=>{const c=chef(p);return [flipC(c),c]}),proj:PAPER,
+ chef:{name:'Endgegner Andreas W.',spr:[0,1,2].map(p=>{const c=chef(p);return [flipC(c),c]}),proj:PAPER,
   intro:'Alex, das hatten wir doch besprochen!',hits:['Alex, das hatten wir doch besprochen!','Das hatten wir doch besprochen … oder?','Okay – das besprechen wir nach der Torte.'],
   end:'Na gut, Alex – alles Gute zum 50.! Die Torte gehört dir. Hatten wir ja besprochen.',open:'Das Tor ist offen – ab zur Torte!',friendly:t=>(t>>4)&1?2:0}};
 const GEAR=(()=>{const c=mk(16,16),g=c.getContext('2d');g.translate(8,8);g.fillStyle='#7a5a00';
@@ -574,7 +574,7 @@ const LEVELS=[
    ground(85,149);qb(90,6);plat(91,6,2);qb(93,6);coins(98,8,4);belt(104,110,-1);stairs(116,3);stairs(119,3,true)},
   enemies:[[16,'koffer'],[34,'clock'],[46,'koffer'],[62,'koffer'],[74,'clock'],[96,'koffer'],[106,'clock'],[112,'koffer'],[124,'clock']]},
  {chap:'Kapitel 5 · Fäth',name:'Hummer an der Marina Bay',theme:'hafen',outfit:'faeth',age:'mittel',color:'#9bc53d',goal:'door',sign:'FEIERABEND',boss:'kollege',
-  text:'Noch einmal Singapur – diesmal am Hafen der Marina Bay. Der Kollege hat Süßwasser-Hummer dabei und wirft damit um sich. Einen hat er schon ins Meerwasser „freigelassen“ – der arme Kerl findet das gar nicht lustig. Vorsicht vor Strandkrabben und Möwen!',
+  text:'Noch einmal Singapur – diesmal am Hafen der Marina Bay. Kollege Sebastian D. hat Süßwasser-Hummer dabei und wirft damit um sich. Einen hat er schon ins Meerwasser „freigelassen“ – der arme Kerl findet das gar nicht lustig. Vorsicht vor Strandkrabben und Möwen!',
   props:[['seehummer',28],['aquarium',123]],
   build:f=>{const {ground,plat,coins,qb,stairs,fill}=f;
    ground(0,26);qb(7,6);plat(8,6,2);qb(10,6);coins(14,8,4);fill(20,21,8,9,'B');coins(20,7,2);
@@ -606,7 +606,7 @@ const LEVELS=[
    ground(100,149);plat(106,6,3);plat(111,4,3);coins(111,3,3);stairs(120,3);stairs(123,3,true);coins(130,8,6)},
   enemies:[[14,'gas',7],[26,'bot'],[40,'drop'],[50,'gas',6],[58,'bot'],[74,'gas',7],[80,'drop'],[92,'bot'],[104,'gas',6],[115,'drop'],[128,'gas',7],[136,'bot']]},
  {chap:'Kapitel 8 · Fäth',name:'Projekt GF Annex',theme:'fab',outfit:'faeth',age:'mittel',color:'#9bc53d',goal:'door',sign:'ÜBERGABE',boss:'projektleiterin',
-  text:'Großbaustelle GF Annex: Gerüste, Kräne, Container und ein enger Zeitplan. Am Ende wartet die Projektleiterin – und ohne ihre Freigabe geht gar nichts.',
+  text:'Großbaustelle GF Annex: Gerüste, Kräne, Container und ein enger Zeitplan. Am Ende wartet Projektleiterin Gesine S. – und ohne ihre Freigabe geht gar nichts.',
   build:f=>{const {ground,plat,coins,qb,stairs,belt,fill}=f;
    ground(0,24);plat(7,6,3);qb(8,6);coins(12,8,3);stairs(18,3);
    ground(28,58);plat(32,7,3);plat(37,5,3);coins(37,4,3);belt(44,52,1);fill(55,56,8,9,'C');plat(60,7,2);
@@ -624,7 +624,7 @@ const LEVELS=[
    put(102,7,'B');put(103,7,'B');put(102,6,'o');put(103,6,'o');belt(110,116,-1);qb(118,6);for(let x=110;x<=116;x+=2)put(x,8,'o');stairs(122,4);stairs(126,4,true)},
   enemies:[[24,'bot'],[50,'bot'],[56,'bot'],[78,'bot'],[84,'bot'],[90,'bot'],[112,'bot'],[118,'bot'],[134,'bot']]},
  {chap:'Kapitel 10 · eMAXX',name:'Projekt Slurry M4',theme:'slurry',outfit:'emaxx',age:'heute',color:'#e8601c',goal:'cake',boss:'chef',
-  text:'Das aktuelle Projekt: Slurry-Versorgung M4. Tanks, Pumpen, Füllstände und zwei Fuchs Mixomaten – und am Ende wartet die Geburtstagstorte. Achtung, N2-Überlagerungsdruck! Lauf zur Säule und quittiere den Alarm! Und dann ist da noch der Chef …',alarms:[5,37,67,105,126],props:[['mixomat',77],['mixomat',92]],
+  text:'Das aktuelle Projekt: Slurry-Versorgung M4. Tanks, Pumpen, Füllstände und zwei Fuchs Mixomaten – und am Ende wartet die Geburtstagstorte. Achtung, N2-Überlagerungsdruck! Lauf zur Säule und quittiere den Alarm! Und dann ist da noch Andreas W. …',alarms:[5,37,67,105,126],props:[['mixomat',77],['mixomat',92]],
   build:f=>{const {ground,put,plat,coins,qb,stairs,belt,fill}=f;
    ground(0,30);qb(8,6);plat(9,6,2);qb(11,6);coins(16,8,4);fill(24,25,8,9,'B');coins(24,7,2);
    ground(34,62);belt(38,46,1);plat(48,6,4);qb(50,6);coins(48,5,4);stairs(56,3);

@@ -54,7 +54,10 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
 #touch{display:none;width:min(100vw,700px);justify-content:space-between;padding:8px 14px;gap:10px}
 #touch div{display:flex;gap:12px}
 #touch button{width:64px;height:64px;padding:0;border-radius:50%;background:#2c313a;box-shadow:0 4px 0 #0b0c0f;font-size:22px;touch-action:none;-webkit-touch-callout:none}
-#touch button.j{background:var(--acc);box-shadow:0 4px 0 #9a3412}
+#touch button.j{background:var(--acc);box-shadow:0 4px 0 #9a3412;position:relative}
+/* unsichtbar vergrößerte Trefferfläche der Sprungtaste (zur Rennen-Taste hin nur wenig) */
+#touch button.j::before{content:"";position:absolute;inset:-30px -30px -30px -6px;border-radius:40%}
+#menu{display:none;position:fixed;top:max(14px,env(safe-area-inset-top));left:max(8px,env(safe-area-inset-left));z-index:15;min-height:0;width:44px;height:40px;padding:0;font-size:22px;line-height:1;background:#2c313acc;box-shadow:0 3px 0 #0b0c0f;border-radius:8px}
 #rot{display:none;margin:4px 0 0;font-size:13px;color:#9ca3af;text-align:center}
 @media (max-width:760px){.levels{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:520px){#lvname{display:none}#alarm{white-space:normal;width:92%;text-align:center}}
@@ -62,6 +65,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
 @media (pointer:coarse){
  body{touch-action:manipulation;overscroll-behavior:none;-webkit-touch-callout:none}
  #touch{display:flex}
+ #menu:not([hidden]){display:block}
  .keys{display:none}
  .ov>*:first-child{margin-top:auto}.ov>*:last-child{margin-bottom:auto}.ov{justify-content:flex-start}
  .ov{position:fixed;z-index:20;padding:max(14px,env(safe-area-inset-top)) max(14px,env(safe-area-inset-right)) max(14px,env(safe-area-inset-bottom)) max(14px,env(safe-area-inset-left));gap:10px}
@@ -127,6 +131,7 @@ button:active{transform:translateY(3px);box-shadow:0 1px 0 #9a3412}
   </div>
 </div>
 <div id="touch"><div><button id="tl" aria-label="links">◀</button><button id="tr2" aria-label="rechts">▶</button></div><div><button id="tb" aria-label="rennen">B</button><button id="ta" class="j" aria-label="springen">A</button></div></div>
+<button id="menu" hidden aria-label="Zurück zur Levelauswahl">☰</button>
 <p id="rot">Tipp: Handy quer drehen – dann wird das Spielfeld größer.</p>
 <div class="tape b"></div>
 
@@ -688,8 +693,8 @@ function renderCards(){const box=$('levels'),done=getDone();box.textContent='';
   const n=document.createElement('span');n.className='n';n.textContent=L.chap;const t=document.createElement('b');t.textContent=L.name;
   b.append(pics,n,t);if(done.includes(i)){const ck=document.createElement('span');ck.className='ck';ck.textContent='✓';b.append(ck)}
   b.addEventListener('click',()=>{audio();score=0;tries=1;showIntro(i)});box.append(b)})}
-function showTitle(){state='title';showOnly('title');renderCards();$('bossbar').hidden=true;$('alarm').hidden=true;setTimeout(()=>{const b=document.querySelector('.lv');if(b)b.focus()},0)}
-function showIntro(i){loadLevel(i);state='intro';showOnly('intro');$('bossbar').hidden=true;
+function showTitle(){state='title';showOnly('title');$('menu').hidden=true;renderCards();$('bossbar').hidden=true;$('alarm').hidden=true;setTimeout(()=>{const b=document.querySelector('.lv');if(b)b.focus()},0)}
+function showIntro(i){loadLevel(i);state='intro';showOnly('intro');$('menu').hidden=false;$('bossbar').hidden=true;
  $('ichap').textContent=LV.chap;$('iname').textContent=LV.name;$('itext').textContent=LV.text;
  const c=$('icast');c.textContent='';c.append(figure(HERO.idle[1],'Alex · '+OUTFITS[LV.outfit].label,'hero'));
  [...new Set(LV.enemies.map(e=>e[1]).concat(LV.extraCast||[]))].forEach(t=>c.append(figure(ES[t][0],ENEMY[t].name)));
@@ -715,6 +720,7 @@ addEventListener('keyup',e=>{const k=KEYMAP[e.code];if(k)KK[k]=0});
  b.addEventListener('pointerdown',e=>{e.preventDefault();KT[k]=1;audio();if(state!=='play'&&k==='jump')advance()});
  ['pointerup','pointercancel','pointerleave'].forEach(ev=>b.addEventListener(ev,()=>KT[k]=0))});
 $('touch').addEventListener('contextmenu',e=>e.preventDefault());
+$('menu').addEventListener('click',()=>{for(const k in KT)KT[k]=0;showTitle()});
 let padPrev=0;
 function readInput(){const gp={l:0,r:0,jump:0,run:0};let adv=0;
  const pads=navigator.getGamepads?navigator.getGamepads():[];
